@@ -1,0 +1,9 @@
+customtkinter
+tkinter
+sqlite
+os
+date
+calender
+pillow
+matplolib
+numpy
