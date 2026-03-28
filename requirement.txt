@@ -7,3 +7,5 @@ calender
 pillow
 matplolib
 numpy
+webbrowser
+
