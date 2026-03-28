@@ -2,6 +2,7 @@ from customtkinter import*
 from PIL import Image
 import config.setting
 import webbrowser
+from ui.register import REGISTRATION
 # from ui.register import*
  # loginpage
 class Login:
@@ -134,10 +135,17 @@ class Login:
         self.login_btn = CTkButton(master=self.frame_end,text='Se Connecter',font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.LOGIN_BUTTON,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12)
         self.login_btn.place(x=50,y=350)
         # S'inscrire
-        self.sign_btn = CTkButton(master=self.frame_start,text="S'inscrire",font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.DIV_RIGHT,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12,border_color='#ffffff',border_width=1,command=lambda:self.INSCRIPTION)
+        self.sign_btn = CTkButton(master=self.frame_start,text="S'inscrire",font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.DIV_RIGHT,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12,border_color='#ffffff',border_width=1,command=lambda:self.INSCRIPTION())
         self.sign_btn.place(x=50,y=290)
     def INSCRIPTION(self):
         self.root.destroy()
+        master = CTk()
+        self.obj = REGISTRATION(master)
+        self.obj.FRAME_FORMAT()
+        self.obj.IMAGES()
+        self.obj.ENTRY_PARTS()
+        self.obj.BUTTONS_PARTS()
+        master.mainloop()
         pass    
 
 
