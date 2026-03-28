@@ -1,42 +1,16 @@
 from customtkinter import*
 from PIL import Image
 import config.setting
-import webbrowser
-from ui.register import REGISTRATION
+from ui.register import REGISTRATION  
+
+# import webbrowser
+import os
 # from ui.register import*
  # loginpage
 class Login:
     def __init__(self,root):
-        self.pays = [
-    "Afghanistan", "Afrique du Sud", "Albanie", "Algérie", "Allemagne",
-    "Andorre", "Angola", "Arabie Saoudite", "Argentine", "Arménie",
-    "Australie", "Autriche", "Azerbaïdjan", "Bahamas", "Bahreïn",
-    "Bangladesh", "Belgique", "Bénin", "Bhoutan", "Biélorussie",
-    "Bolivie", "Bosnie-Herzégovine", "Botswana", "Brésil", "Bulgarie",
-    "Burkina Faso", "Burundi", "Cambodge", "Cameroun", "Canada",
-    "Cap-Vert", "Chili", "Chine", "Chypre", "Colombie",
-    "Comores", "Congo", "Corée du Nord", "Corée du Sud", "Costa Rica",
-    "Côte d'Ivoire", "Croatie", "Cuba", "Danemark", "Djibouti",
-    "Égypte", "Émirats Arabes Unis", "Équateur", "Érythrée", "Espagne",
-    "Estonie", "États-Unis", "Éthiopie", "Finlande", "France",
-    "Gabon", "Gambie", "Géorgie", "Ghana", "Grèce",
-    "Guinée", "Guinée-Bissau", "Haïti", "Honduras", "Hongrie",
-    "Inde", "Indonésie", "Irak", "Iran", "Irlande",
-    "Islande", "Israël", "Italie", "Jamaïque", "Japon",
-    "Jordanie", "Kazakhstan", "Kenya", "Koweït", "Laos",
-    "Lettonie", "Liban", "Liberia", "Libye", "Lituanie",
-    "Luxembourg", "Madagascar", "Malaisie", "Mali", "Maroc",
-    "Mexique", "Mongolie", "Mozambique", "Namibie", "Népal",
-    "Niger", "Nigéria", "Norvège", "Nouvelle-Zélande", "Ouganda",
-    "Pakistan", "Panama", "Paraguay", "Pays-Bas", "Pérou",
-    "Philippines", "Pologne", "Portugal", "Qatar", "Roumanie",
-    "Royaume-Uni", "Russie", "Rwanda", "Sénégal", "Serbie",
-    "Sierra Leone", "Singapour", "Slovaquie", "Slovénie", "Somalie",
-    "Soudan", "Sri Lanka", "Suède", "Suisse", "Syrie",
-    "Tanzanie", "Tchad", "Thaïlande", "Togo", "Tunisie",
-    "Turquie", "Ukraine", "Uruguay", "Venezuela", "Vietnam",
-    "Yémen", "Zambie", "Zimbabwe"
-]
+        
+
         width = 1010
         height = 600
 
@@ -85,6 +59,11 @@ class Login:
                                     
                                     )
         self.frame_start.grid(row=1,column=2,padx=1)
+        REGISTRATION.__init__
+        # self.FRAME_FORME()
+        # self.IMAGE()
+        # self.ENTRY_PART()
+        # self.BUTTON_PART()
     def FRAME_FORME(self):
         # DIV_LEFT
         self.hero_lbl = CTkLabel(master=self.frame_end,text='Heureux de vous revoir',font=CTkFont("Poppins",22,"bold"),text_color=config.setting.HERO)
@@ -100,7 +79,7 @@ class Login:
         self.hero_div = CTkLabel(master=self.frame_start,text="Entrez vos informations personnelles et\ncommencez votre parcours avec nous.",font=CTkFont('Poppins',13,'normal'),text_color='#ffffff')
         self.hero_div.place(x=60,y=220)
 
-        pass
+        
     def IMAGE(self):
         # DIV_LEFT
         BASE_DIR = os.path.dirname(os.path.abspath(__file__))
@@ -135,21 +114,14 @@ class Login:
         self.login_btn = CTkButton(master=self.frame_end,text='Se Connecter',font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.LOGIN_BUTTON,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12)
         self.login_btn.place(x=50,y=350)
         # S'inscrire
-        self.sign_btn = CTkButton(master=self.frame_start,text="S'inscrire",font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.DIV_RIGHT,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12,border_color='#ffffff',border_width=1,command=lambda:self.INSCRIPTION())
+        self.sign_btn = CTkButton(master=self.frame_start,text="S'inscrire",font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.DIV_RIGHT,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12,border_color='#ffffff',border_width=1,command=self.INSCRIPTION)
         self.sign_btn.place(x=50,y=290)
-    def INSCRIPTION(self):
-        for winget in self.root.winfo_children():
-            winget.destroy()
+    def INSCRIPTION(self): 
+        self.root.withdraw()
+        master = CTkToplevel(self.root)
+        master.grab_set()
+        REGISTRATION(master)
         
-            
-        master = CTk()
-        self.obj = REGISTRATION(master)
-        self.obj.FRAME_FORMAT()
-            # self.obj.IMAGES()
-        self.obj.ENTRY_PARTS()
-        self.obj.BUTTONS_PARTS()
-        master.mainloop()
-                
 
 
         

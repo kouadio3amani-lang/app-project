@@ -1,41 +1,13 @@
 from customtkinter import*
 from PIL import Image
 import config.setting
-import webbrowser
+# import webbrowser
+
+
 
 
 class REGISTRATION:
     def __init__(self,master):
-        self.pays = [
-    "Afghanistan", "Afrique du Sud", "Albanie", "Algérie", "Allemagne",
-    "Andorre", "Angola", "Arabie Saoudite", "Argentine", "Arménie",
-    "Australie", "Autriche", "Azerbaïdjan", "Bahamas", "Bahreïn",
-    "Bangladesh", "Belgique", "Bénin", "Bhoutan", "Biélorussie",
-    "Bolivie", "Bosnie-Herzégovine", "Botswana", "Brésil", "Bulgarie",
-    "Burkina Faso", "Burundi", "Cambodge", "Cameroun", "Canada",
-    "Cap-Vert", "Chili", "Chine", "Chypre", "Colombie",
-    "Comores", "Congo", "Corée du Nord", "Corée du Sud", "Costa Rica",
-    "Côte d'Ivoire", "Croatie", "Cuba", "Danemark", "Djibouti",
-    "Égypte", "Émirats Arabes Unis", "Équateur", "Érythrée", "Espagne",
-    "Estonie", "États-Unis", "Éthiopie", "Finlande", "France",
-    "Gabon", "Gambie", "Géorgie", "Ghana", "Grèce",
-    "Guinée", "Guinée-Bissau", "Haïti", "Honduras", "Hongrie",
-    "Inde", "Indonésie", "Irak", "Iran", "Irlande",
-    "Islande", "Israël", "Italie", "Jamaïque", "Japon",
-    "Jordanie", "Kazakhstan", "Kenya", "Koweït", "Laos",
-    "Lettonie", "Liban", "Liberia", "Libye", "Lituanie",
-    "Luxembourg", "Madagascar", "Malaisie", "Mali", "Maroc",
-    "Mexique", "Mongolie", "Mozambique", "Namibie", "Népal",
-    "Niger", "Nigéria", "Norvège", "Nouvelle-Zélande", "Ouganda",
-    "Pakistan", "Panama", "Paraguay", "Pays-Bas", "Pérou",
-    "Philippines", "Pologne", "Portugal", "Qatar", "Roumanie",
-    "Royaume-Uni", "Russie", "Rwanda", "Sénégal", "Serbie",
-    "Sierra Leone", "Singapour", "Slovaquie", "Slovénie", "Somalie",
-    "Soudan", "Sri Lanka", "Suède", "Suisse", "Syrie",
-    "Tanzanie", "Tchad", "Thaïlande", "Togo", "Tunisie",
-    "Turquie", "Ukraine", "Uruguay", "Venezuela", "Vietnam",
-    "Yémen", "Zambie", "Zimbabwe"
-]
         width = 1010
         height = 600
 
@@ -84,6 +56,13 @@ class REGISTRATION:
                                     
                                     )
         self.frame_right.grid(row=1,column=1,padx=1)
+        
+        
+        
+        # self.FRAME_FORMAT()
+        # self.IMAGES()
+        # self.ENTRY_PARTS()
+        # self.BUTTONS_PARTS()
     def FRAME_FORMAT(self):
         # DIV_LEFT
         self.hero_lbl = CTkLabel(master=self.frame_left,text='Créer un compte',font=CTkFont("Poppins",22,"bold"),text_color=config.setting.HERO)
@@ -139,18 +118,19 @@ class REGISTRATION:
         self.connect_btn = CTkButton(master=self.frame_right,text="Connexion",font=CTkFont('Poppins',22,'bold'),fg_color=config.setting.DIV_RIGHT,width=300,height=50,hover=False,cursor='hand2',text_color='#ffffff',corner_radius=12,border_color='#ffffff',border_width=1,command=lambda:self.CONNEXION())
         self.connect_btn.place(x=50,y=320)
     def CONNEXION(self):
-        for winget in self.master.winfo_children():
-            winget.destroy()
-        from ui.login import Login
-        # Login(self.master)
-        if __name__ == '__main__':
-            root = CTk()
-            self.object = Login(root)
-            self.object.FRAME_FORME()
-            self.object.IMAGE()
-            self.object.ENTRY_PART()
-            self.object.BUTTON_PART()
-            root.mainloop()
+        pass
+        # from ui.login import Login
+        # # Login(self.master)
+        # self.master.withdraw()
+        # root = CTkToplevel(self.master)
+        # root.grab_set()
+        # Login(root)
+        # self.object = Login(root)
+        # self.object.FRAME_FORME()
+        # self.object.IMAGE()
+        # self.object.ENTRY_PART()
+        # self.object.BUTTON_PART()
+            
 
 
 
