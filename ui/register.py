@@ -142,14 +142,16 @@ class REGISTRATION:
         for winget in self.master.winfo_children():
             winget.destroy()
         from ui.login import Login
-        Login(self.master)
-        root = CTk()
-        object = Login(root)
-        object.FRAME_FORME()
-        object.IMAGE()
-        object.ENTRY_PART()
-        object.BUTTON_PART()
-        root.mainloop()
+        # Login(self.master)
+        if __name__ == '__main__':
+            root = CTk()
+            self.object = Login(root)
+            self.object.FRAME_FORME()
+            self.object.IMAGE()
+            self.object.ENTRY_PART()
+            self.object.BUTTON_PART()
+            root.mainloop()
+
 
 
         
